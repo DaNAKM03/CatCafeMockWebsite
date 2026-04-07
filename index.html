@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Purrfect Sips — Cat Café</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --pink:    #8BB87A;
+    --pink-lt: #C8DFC0;
+    --pink-bg: #F2F7EE;
+    --purple:  #7BAF89;
+    --purp-lt: #D6EAD0;
+    --cream:   #FAF8F2;
+    --mint:    #B5D4A8;
+    --mint-lt: #E0EED9;
+    --yellow:  #E8D8A0;
+    --ink:     #2E3D28;
+    --mid:     #6B8060;
+    --rule:    #D8E8D0;
+    --card:    #FFFFFF;
+    --radius:  18px;
+    --wood:    #C4956A;
+    --wood-lt: #E8D0B4;
+    --wood-bg: #F5EBE0;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--pink-bg);
+    color: var(--ink);
+    min-height: 100vh;
+  }
+
+  /* ── PAWS BACKGROUND ── */
+  body::before {
+    content: '';
+    position: fixed; inset: 0; z-index: 0;
+    background-image:
+      radial-gradient(circle 6px at 20px 20px, #C8DFC0 100%, transparent 100%),
+      radial-gradient(circle 4px at 30px 10px, #C8DFC0 100%, transparent 100%),
+      radial-gradient(circle 4px at 10px 10px, #C8DFC0 100%, transparent 100%);
+    background-size: 120px 120px;
+    opacity: 0.4;
+    pointer-events: none;
+  }
+
+  * { position: relative; z-index: 1; }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 16px 40px;
+    background: rgba(242,247,238,0.88);
+    backdrop-filter: blur(16px);
+    border-bottom: 2px solid var(--pink-lt);
+  }
+
+  .nav-logo {
+    display: flex; align-items: center; gap: 10px;
+  }
+  .nav-logo .cat-icon { font-size: 28px; }
+  .nav-logo span {
+    font-family: 'Pacifico', cursive;
+    font-size: 22px;
+    color: var(--wood);
+    letter-spacing: 0.5px;
+  }
+
+  .nav-right { display: flex; align-items: center; gap: 24px; }
+  .nav-links { display: flex; gap: 20px; }
+  .nav-links a {
+    font-size: 14px; font-weight: 700; color: var(--mid);
+    text-decoration: none; transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--pink); }
+
+  .cart-btn {
+    display: flex; align-items: center; gap: 8px;
+    background: var(--wood); color: white;
+    border: none; border-radius: 100px;
+    padding: 10px 20px; font-family: 'Nunito', sans-serif;
+    font-size: 14px; font-weight: 800; cursor: pointer;
+    transition: transform 0.2s, background 0.2s;
+    white-space: nowrap;
+  }
+  .cart-btn:hover { background: #b0804f; transform: scale(1.04); }
+  .cart-count {
+    background: white; color: var(--wood);
+    border-radius: 100px; padding: 1px 8px;
+    font-size: 12px; font-weight: 800;
+    min-width: 22px; text-align: center;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    text-align: center;
+    padding: 80px 40px 60px;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: #D6EAD0; color: #3A6040;
+    font-size: 12px; font-weight: 800; letter-spacing: 1.5px;
+    text-transform: uppercase; padding: 6px 18px; border-radius: 100px;
+    margin-bottom: 24px;
+  }
+  .hero-title {
+    font-family: 'Pacifico', cursive;
+    font-size: clamp(42px, 8vw, 80px);
+    line-height: 1.15;
+    color: var(--ink);
+    margin-bottom: 16px;
+  }
+  .hero-title .pink { color: #6B9E78; }
+  .hero-title .purp { color: #7BAF89; }
+  .hero-sub {
+    font-size: 17px; color: var(--mid); font-weight: 600;
+    max-width: 460px; margin: 0 auto 40px; line-height: 1.6;
+  }
+  .hero-cats {
+    font-size: 48px; letter-spacing: 8px;
+    margin-bottom: 40px; display: block;
+  }
+  .hero-pills {
+    display: flex; justify-content: center; gap: 12px; flex-wrap: wrap;
+  }
+  .pill {
+    background: var(--wood-bg); border: 2px solid var(--wood-lt);
+    border-radius: 100px; padding: 8px 18px;
+    font-size: 13px; font-weight: 700; color: var(--wood);
+    display: flex; align-items: center; gap: 6px;
+  }
+
+  /* ── SECTION LABEL ── */
+  .section-label {
+    display: flex; align-items: center; gap: 12px;
+    padding: 0 40px; margin-bottom: 8px;
+  }
+  .section-label span {
+    font-size: 11px; font-weight: 800; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--mid);
+  }
+  .section-label::before, .section-label::after {
+    content: ''; flex: 1; height: 1px; background: var(--rule);
+  }
+  .section-title {
+    font-family: 'Pacifico', cursive;
+    font-size: 34px; color: var(--ink);
+    padding: 0 40px; margin-bottom: 32px;
+  }
+  .section-title .accent { color: var(--wood); }
+
+  /* ── CATEGORY TABS ── */
+  .tabs {
+    display: flex; gap: 10px; padding: 0 40px;
+    margin-bottom: 32px; flex-wrap: wrap;
+  }
+  .tab {
+    padding: 10px 22px; border-radius: 100px;
+    font-size: 14px; font-weight: 800; cursor: pointer;
+    border: 2px solid var(--rule);
+    background: white; color: var(--mid);
+    transition: all 0.2s;
+  }
+  .tab.active {
+    background: var(--pink); color: white; border-color: var(--pink);
+  }
+  .tab:not(.active):hover { border-color: var(--pink); color: var(--pink); }
+
+  /* ── MENU GRID ── */
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 20px;
+    padding: 0 40px 80px;
+  }
+
+  .drink-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 2px solid var(--rule);
+    transition: transform 0.25s, box-shadow 0.25s;
+    display: flex; flex-direction: column;
+  }
+  .drink-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 40px rgba(200,100,180,0.12);
+  }
+
+  .drink-img {
+    height: 180px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 72px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .drink-badge {
+    position: absolute; top: 12px; right: 12px;
+    font-size: 10px; font-weight: 800; letter-spacing: 1px;
+    text-transform: uppercase; padding: 4px 10px; border-radius: 100px;
+  }
+  .badge-new { background: #EAD9A0; color: #5A4800; }
+  .badge-popular { background: #B5D4A8; color: #1E4A28; }
+  .badge-seasonal { background: #C8D8B8; color: #2E4A28; }
+
+  .drink-body { padding: 18px 20px 20px; flex: 1; display: flex; flex-direction: column; }
+  .drink-name {
+    font-size: 17px; font-weight: 800; color: var(--ink);
+    margin-bottom: 6px; line-height: 1.2;
+  }
+  .drink-desc {
+    font-size: 13px; color: var(--mid); font-weight: 600;
+    line-height: 1.5; margin-bottom: 16px; flex: 1;
+  }
+  .drink-footer {
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .drink-price {
+    font-family: 'Pacifico', cursive; font-size: 20px; color: var(--wood);
+  }
+  .add-btn {
+    display: flex; align-items: center; gap: 6px;
+    background: var(--wood-bg); color: var(--wood);
+    border: 2px solid var(--wood-lt); border-radius: 100px;
+    padding: 8px 16px; font-family: 'Nunito', sans-serif;
+    font-size: 13px; font-weight: 800; cursor: pointer;
+    transition: all 0.2s;
+  }
+  .add-btn:hover { background: var(--wood); color: white; border-color: var(--wood); }
+  .add-btn.added { background: var(--wood); color: white; border-color: var(--wood); }
+
+  /* ── CART SIDEBAR ── */
+  .cart-overlay {
+    position: fixed; inset: 0; background: rgba(60,40,80,0.3);
+    z-index: 200; opacity: 0; pointer-events: none;
+    transition: opacity 0.3s;
+    backdrop-filter: blur(3px);
+  }
+  .cart-overlay.open { opacity: 1; pointer-events: all; }
+
+  .cart-sidebar {
+    position: fixed; top: 0; right: 0; bottom: 0;
+    width: 380px; max-width: 95vw;
+    background: var(--cream);
+    z-index: 201;
+    display: flex; flex-direction: column;
+    transform: translateX(100%);
+    transition: transform 0.35s cubic-bezier(0.4,0,0.2,1);
+    border-left: 2px solid var(--pink-lt);
+  }
+  .cart-sidebar.open { transform: translateX(0); }
+
+  .cart-header {
+    padding: 24px; border-bottom: 2px solid var(--rule);
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .cart-header h2 {
+    font-family: 'Pacifico', cursive; font-size: 22px; color: var(--ink);
+  }
+  .cart-close {
+    background: var(--pink-lt); border: none; border-radius: 50%;
+    width: 34px; height: 34px; font-size: 16px; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: background 0.2s;
+  }
+  .cart-close:hover { background: var(--pink-lt); filter: brightness(0.9); }
+
+  .cart-items {
+    flex: 1; overflow-y: auto; padding: 20px;
+    display: flex; flex-direction: column; gap: 14px;
+  }
+
+  .cart-empty {
+    flex: 1; display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    color: var(--mid); text-align: center; gap: 12px;
+  }
+  .cart-empty .empty-icon { font-size: 52px; }
+  .cart-empty p { font-weight: 700; font-size: 15px; }
+  .cart-empty small { font-size: 13px; }
+
+  .cart-item {
+    background: white; border-radius: 14px;
+    padding: 14px 16px; display: flex; align-items: center; gap: 14px;
+    border: 2px solid var(--rule);
+  }
+  .cart-item-icon { font-size: 32px; }
+  .cart-item-info { flex: 1; }
+  .cart-item-name { font-size: 14px; font-weight: 800; color: var(--ink); margin-bottom: 2px; }
+  .cart-item-price { font-size: 13px; color: var(--wood); font-weight: 700; }
+  .cart-item-controls {
+    display: flex; align-items: center; gap: 8px;
+  }
+  .qty-btn {
+    width: 28px; height: 28px; border-radius: 50%;
+    border: 2px solid var(--rule); background: var(--pink-bg);
+    font-size: 16px; font-weight: 800; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--ink); transition: all 0.15s; line-height: 1;
+  }
+  .qty-btn:hover { background: var(--pink); color: white; border-color: var(--pink); }
+  .qty-num { font-size: 15px; font-weight: 800; min-width: 20px; text-align: center; }
+
+  .cart-footer {
+    padding: 20px; border-top: 2px solid var(--rule);
+  }
+  .cart-total-row {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 16px;
+  }
+  .cart-total-label { font-size: 15px; font-weight: 700; color: var(--mid); }
+  .cart-total-price { font-family: 'Pacifico', cursive; font-size: 24px; color: var(--ink); }
+  .order-btn {
+    width: 100%; padding: 16px; border-radius: 14px;
+    background: linear-gradient(135deg, var(--wood), #A0724A);
+    color: white; border: none; font-family: 'Nunito', sans-serif;
+    font-size: 16px; font-weight: 800; cursor: pointer;
+    transition: opacity 0.2s, transform 0.2s;
+    letter-spacing: 0.3px;
+  }
+  .order-btn:hover { opacity: 0.92; transform: scale(1.02); }
+  .order-note {
+    text-align: center; font-size: 12px; color: var(--mid);
+    margin-top: 10px; font-weight: 600;
+  }
+
+  /* ── ORDER SUCCESS ── */
+  .success-modal {
+    position: fixed; inset: 0; z-index: 300;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(60,40,80,0.4); backdrop-filter: blur(6px);
+    opacity: 0; pointer-events: none; transition: opacity 0.3s;
+  }
+  .success-modal.open { opacity: 1; pointer-events: all; }
+  .success-box {
+    background: white; border-radius: 24px;
+    padding: 48px 40px; text-align: center;
+    max-width: 360px; width: 90%;
+    border: 3px solid var(--pink-lt);
+    transform: scale(0.9); transition: transform 0.3s;
+  }
+  .success-modal.open .success-box { transform: scale(1); }
+  .success-icon { font-size: 64px; display: block; margin-bottom: 16px; }
+  .success-box h2 {
+    font-family: 'Pacifico', cursive; font-size: 28px;
+    color: var(--wood); margin-bottom: 10px;
+  }
+  .success-box p { font-size: 15px; color: var(--mid); font-weight: 600; line-height: 1.6; margin-bottom: 24px; }
+  .success-close {
+    background: var(--wood); color: white; border: none;
+    border-radius: 100px; padding: 12px 32px;
+    font-family: 'Nunito', sans-serif; font-size: 15px; font-weight: 800;
+    cursor: pointer; transition: opacity 0.2s;
+  }
+  .success-close:hover { opacity: 0.88; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #2A1F14; color: rgba(255,255,255,0.55);
+    padding: 40px; text-align: center;
+    font-size: 13px; font-weight: 600;
+  }
+  footer .footer-logo {
+    font-family: 'Pacifico', cursive; font-size: 22px;
+    color: var(--wood-lt); margin-bottom: 8px; display: block;
+  }
+  footer a { color: var(--wood-lt); text-decoration: none; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 600px) {
+    nav { padding: 14px 20px; }
+    .nav-links { display: none; }
+    .hero { padding: 48px 20px 40px; }
+    .section-label, .section-title, .tabs { padding: 0 20px; }
+    .menu-grid { padding: 0 20px 60px; grid-template-columns: 1fr 1fr; }
+    .cart-sidebar { width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <span class="cat-icon">🐱</span>
+    <span>Purrfect Sips</span>
+  </div>
+  <div class="nav-right">
+    <div class="nav-links">
+      <a href="#menu">Menu</a>
+      <a href="#about">About</a>
+    </div>
+    <button class="cart-btn" onclick="toggleCart()">
+      🧺 My Order <span class="cart-count" id="cart-count">0</span>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">☕ Now Open — Come Say Meow!</div>
+  <h1 class="hero-title">
+    Sip, Relax &<br><span class="pink">Meet the Cats</span> 🐾
+  </h1>
+  <p class="hero-sub">Handcrafted drinks made with love, purrs, and a little bit of magic. Order your drink and your furry friends will find you.</p>
+  <span class="hero-cats">🐈 🧋 🐱 ☕ 😺</span>
+  <div class="hero-pills">
+    <div class="pill">🕙 Open 10am – 8pm</div>
+    <div class="pill">📍 12 Whisker Lane</div>
+    <div class="pill">🐾 12 Resident Cats</div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="menu">
+  <div class="section-label"><span>Our Drinks</span></div>
+  <h2 class="section-title">What's your <span class="accent">meow-d?</span></h2>
+
+  <div class="tabs">
+    <div class="tab active" onclick="filterMenu('all', this)">🐾 All</div>
+    <div class="tab" onclick="filterMenu('hot', this)">☕ Hot</div>
+    <div class="tab" onclick="filterMenu('cold', this)">🧊 Cold</div>
+    <div class="tab" onclick="filterMenu('tea', this)">🍵 Tea</div>
+    <div class="tab" onclick="filterMenu('special', this)">✨ Specials</div>
+  </div>
+
+  <div class="menu-grid" id="menu-grid"></div>
+</section>
+
+<!-- CART OVERLAY -->
+<div class="cart-overlay" id="cart-overlay" onclick="toggleCart()"></div>
+
+<!-- CART SIDEBAR -->
+<div class="cart-sidebar" id="cart-sidebar">
+  <div class="cart-header">
+    <h2>🧺 Your Order</h2>
+    <button class="cart-close" onclick="toggleCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cart-items">
+    <div class="cart-empty">
+      <span class="empty-icon">🐱</span>
+      <p>Your cart is empty!</p>
+      <small>Add some drinks to get started~</small>
+    </div>
+  </div>
+  <div class="cart-footer" id="cart-footer" style="display:none">
+    <div class="cart-total-row">
+      <span class="cart-total-label">Total</span>
+      <span class="cart-total-price" id="cart-total">$0.00</span>
+    </div>
+    <button class="order-btn" onclick="placeOrder()">Place Order 🐾</button>
+    <p class="order-note">Your furry server will bring it right to you ☕</p>
+  </div>
+</div>
+
+<!-- SUCCESS MODAL -->
+<div class="success-modal" id="success-modal">
+  <div class="success-box">
+    <span class="success-icon">🎉</span>
+    <h2>Order Placed!</h2>
+    <p>Your drinks are being made with love! A cat may or may not supervise the process. 🐱</p>
+    <button class="success-close" onclick="closeSuccess()">Yay, thanks! 🐾</button>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer id="about">
+  <span class="footer-logo">Purrfect Sips</span>
+  <p>12 Whisker Lane · Open 10am – 8pm · <a href="#">hello@purrfectsips.com</a></p>
+  <p style="margin-top:8px">Made with 🩷 and a lot of purring</p>
+</footer>
+
+<script>
+const drinks = [
+  { id:1,  name: "Kitty Matcha Latte",     desc: "Ceremonial grade matcha with oat milk foam and a heart latte art. Earthy, smooth, and very aesthetic.",     price: 6.50, emoji: "🍵", color: "#DFF0E4", category: "hot",     badge: "popular" },
+  { id:2,  name: "Purrple Lavender Latte", desc: "Espresso with lavender syrup and silky oat milk. Floral, calming, and just a little fancy.",                  price: 6.00, emoji: "💜", color: "#DDE8D5", category: "hot",     badge: "popular" },
+  { id:3,  name: "Meow Mocha",             desc: "Rich espresso blended with dark chocolate and steamed whole milk. A classic for serious coffee cats.",          price: 5.50, emoji: "☕", color: "#F0EAD8", category: "hot",     badge: null },
+  { id:4,  name: "Catnip Cold Brew",       desc: "18-hour steeped cold brew topped with sweet cream. Smooth, bold, and purr-fectly caffeinated.",               price: 5.50, emoji: "🖤", color: "#E2E8DE", category: "cold",    badge: "popular" },
+  { id:5,  name: "Strawberry Paw Shake",   desc: "Fresh strawberry milk shake blended with vanilla ice cream and topped with whipped cream & sprinkles.",        price: 7.00, emoji: "🍓", color: "#F0E6D8", category: "cold",    badge: "new" },
+  { id:6,  name: "Tabby Taro Milk Tea",    desc: "Creamy taro with chewy tapioca pearls and a swirl of condensed milk. Sweet, purple, and adorable.",            price: 6.50, emoji: "🧋", color: "#D8E8D5", category: "tea",     badge: "popular" },
+  { id:7,  name: "Honey Paw Chai",         desc: "Spiced chai with wildflower honey and oat milk. Warming, aromatic, and feels like a hug from a sleepy cat.",   price: 5.50, emoji: "🍯", color: "#F5EDCF", category: "tea",     badge: null },
+  { id:8,  name: "Pink Lemonade Spritz",   desc: "Fresh lemonade with raspberry syrup and a splash of sparkling water. Bright, bubbly, and refreshing.",         price: 5.00, emoji: "🍋", color: "#E8F0E2", category: "cold",    badge: null },
+  { id:9,  name: "Fluffy Cloud Latte",     desc: "Vanilla espresso topped with a mountain of cotton-candy flavored foam. Too cute to drink (but please do).",    price: 7.50, emoji: "☁️",  color: "#EAF0E5", category: "special", badge: "seasonal" },
+  { id:10, name: "Peach Oolong Tea",       desc: "Light oolong brewed with dried peach slices and a hint of jasmine. Delicate, fruity, and very zen.",           price: 5.50, emoji: "🍑", color: "#F2EBD5", category: "tea",     badge: "new" },
+  { id:11, name: "Meowtcha Frappé",        desc: "Frozen matcha blended with coconut milk, topped with red bean and mochi bits. A summer dream in a cup.",       price: 7.00, emoji: "🌿", color: "#D5EBD0", category: "special", badge: "seasonal" },
+  { id:12, name: "Midnight Black Sesame",  desc: "Warm black sesame paste blended with steamed milk. Rich, nutty, and mysterious — just like a black cat.",      price: 6.50, emoji: "🖤", color: "#2D3828", category: "special", badge: "new" },
+];
+
+let cart = {};
+let currentFilter = 'all';
+
+function renderMenu(filter = 'all') {
+  const grid = document.getElementById('menu-grid');
+  const filtered = filter === 'all' ? drinks : drinks.filter(d => d.category === filter);
+  grid.innerHTML = filtered.map(d => {
+    const badgeHTML = d.badge
+      ? `<span class="drink-badge badge-${d.badge}">${d.badge === 'new' ? '✨ New' : d.badge === 'popular' ? '🔥 Popular' : '🍂 Seasonal'}</span>`
+      : '';
+    const inCart = cart[d.id] > 0;
+    return `
+      <div class="drink-card" id="card-${d.id}">
+        <div class="drink-img" style="background:${d.color}">
+          ${d.emoji}
+          ${badgeHTML}
+        </div>
+        <div class="drink-body">
+          <div class="drink-name">${d.name}</div>
+          <div class="drink-desc">${d.desc}</div>
+          <div class="drink-footer">
+            <div class="drink-price">$${d.price.toFixed(2)}</div>
+            <button class="add-btn ${inCart ? 'added' : ''}" id="btn-${d.id}" onclick="addToCart(${d.id})">
+              ${inCart ? '✓ Added' : '+ Add'}
+            </button>
+          </div>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+function filterMenu(cat, el) {
+  currentFilter = cat;
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  renderMenu(cat);
+}
+
+function addToCart(id) {
+  cart[id] = (cart[id] || 0) + 1;
+  updateCartUI();
+  const btn = document.getElementById('btn-' + id);
+  if (btn) { btn.classList.add('added'); btn.textContent = '✓ Added'; }
+  // Bounce cart button
+  const cartBtn = document.querySelector('.cart-btn');
+  cartBtn.style.transform = 'scale(1.12)';
+  setTimeout(() => cartBtn.style.transform = '', 200);
+}
+
+function changeQty(id, delta) {
+  cart[id] = (cart[id] || 0) + delta;
+  if (cart[id] <= 0) { delete cart[id]; }
+  updateCartUI();
+  // Update add button state
+  const btn = document.getElementById('btn-' + id);
+  if (btn) {
+    const inCart = cart[id] > 0;
+    btn.classList.toggle('added', inCart);
+    btn.textContent = inCart ? '✓ Added' : '+ Add';
+  }
+}
+
+function updateCartUI() {
+  const total = Object.keys(cart).reduce((sum, id) => sum + cart[id], 0);
+  const totalPrice = Object.keys(cart).reduce((sum, id) => {
+    const drink = drinks.find(d => d.id == id);
+    return sum + (drink.price * cart[id]);
+  }, 0);
+
+  document.getElementById('cart-count').textContent = total;
+  document.getElementById('cart-total').textContent = '$' + totalPrice.toFixed(2);
+
+  const itemsEl = document.getElementById('cart-items');
+  const footerEl = document.getElementById('cart-footer');
+
+  if (total === 0) {
+    itemsEl.innerHTML = `<div class="cart-empty"><span class="empty-icon">🐱</span><p>Your cart is empty!</p><small>Add some drinks to get started~</small></div>`;
+    footerEl.style.display = 'none';
+  } else {
+    footerEl.style.display = 'block';
+    itemsEl.innerHTML = Object.keys(cart).map(id => {
+      const drink = drinks.find(d => d.id == id);
+      return `
+        <div class="cart-item">
+          <span class="cart-item-icon">${drink.emoji}</span>
+          <div class="cart-item-info">
+            <div class="cart-item-name">${drink.name}</div>
+            <div class="cart-item-price">$${(drink.price * cart[id]).toFixed(2)}</div>
+          </div>
+          <div class="cart-item-controls">
+            <button class="qty-btn" onclick="changeQty(${id}, -1)">−</button>
+            <span class="qty-num">${cart[id]}</span>
+            <button class="qty-btn" onclick="changeQty(${id}, 1)">+</button>
+          </div>
+        </div>`;
+    }).join('');
+  }
+}
+
+function toggleCart() {
+  const overlay = document.getElementById('cart-overlay');
+  const sidebar = document.getElementById('cart-sidebar');
+  overlay.classList.toggle('open');
+  sidebar.classList.toggle('open');
+}
+
+function placeOrder() {
+  cart = {};
+  updateCartUI();
+  toggleCart();
+  setTimeout(() => {
+    document.getElementById('success-modal').classList.add('open');
+  }, 350);
+  renderMenu(currentFilter);
+}
+
+function closeSuccess() {
+  document.getElementById('success-modal').classList.remove('open');
+}
+
+// Init
+renderMenu();
+</script>
+</body>
+</html>
